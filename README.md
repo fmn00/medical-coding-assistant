@@ -1,8 +1,8 @@
-# ChartCite
+# ChartCite: Medical Coding Assistant
 
 Reads a doctor's note or a whole hospital file, suggests its codes, and shows the words behind each one. The coder decides.
 
-<a href="https://github.com/fmn00/chartcite/issues/new?template=request-access.yml"><img src="docs/request-access.svg" height="44" alt="Request access to the code"></a>
+<a href="https://github.com/fmn00/medical-coding-assistant/issues/new?template=request-access.yml"><img src="docs/request-access.svg" height="44" alt="Request access to the code"></a>
 
 ![A two-page hospital file with the words that led to each code highlighted, and the suggested codes with their page numbers](docs/hospital.png)
 
@@ -101,7 +101,7 @@ Test data: [CodiEsp](https://temu.bsc.es/codiesp/) and [NegEx](https://github.co
 
 The code is private. I give access to people who ask.
 
-1. [Request access](https://github.com/fmn00/chartcite/issues/new?template=request-access.yml) and say who you are and what you need it for. The form is public, so if you would rather not say it here, write to [frrkh00@gmail.com](mailto:frrkh00@gmail.com).
+1. [Request access](https://github.com/fmn00/medical-coding-assistant/issues/new?template=request-access.yml) and say who you are and what you need it for. The form is public, so if you would rather not say it here, write to [frrkh00@gmail.com](mailto:frrkh00@gmail.com).
 2. I read every request myself. If I approve it, you get an invitation to a private copy that you can read and run.
 3. Access is for evaluation. Using it in a product or a business needs a license.
 
