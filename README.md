@@ -82,7 +82,7 @@ Test data: [CodiEsp](https://temu.bsc.es/codiesp/) and [NegEx](https://github.co
 
 **It warns about itself.** Doubtful codes cannot be accepted in bulk, and leads are told to look closer when coders agree with everything.
 
-**How it is tested.** 113 tests on the reader, the PDF layout, the review rules and a real Postgres. The browser test works as a visitor, a coder and a lead, reads a crooked scan, codes a whole chart with only a keyboard, and scans 18 screens with axe.
+**How it is tested.** 119 tests on the reader, the PDF layout, the review rules and a real Postgres. The browser test works as a visitor, a coder and a lead, reads a crooked scan, codes a whole chart with only a keyboard, and scans 20 screens with axe.
 
 ## Limits
 
