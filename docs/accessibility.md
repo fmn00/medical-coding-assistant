@@ -8,10 +8,10 @@ This is the developer's own report on a demo project. It is not a certification 
 
 | Check | How | Result |
 |---|---|---|
-| Automated rules for WCAG 2.0, 2.1 and 2.2, A and AA, plus best practice | axe-core on 13 screens and states, in every browser test run | No violations |
+| Automated rules for WCAG 2.0, 2.1 and 2.2, A and AA, plus best practice | axe-core on 18 screens and states, in every browser test run | No violations |
 | Keyboard only | The test codes a whole chart without a mouse: keep, change, search, undo, remove, finish | Passes |
 | Focus after an action | The test checks that finishing a chart moves focus to the result | Passes |
-| Small screens (1.4.10) | 5 pages at 320 pixels wide. Only tables scroll sideways, inside their own area | Passes |
+| Small screens (1.4.10) | 6 pages at 320 pixels wide. Only tables scroll sideways, inside their own area | Passes |
 | Larger text (1.4.4) | The review screen at 200% text size | Passes |
 | Color (1.4.1) | Words that led to a code are highlighted, words that were left out are underlined. Both are also listed as quotes in text, and every state is written out | Read by hand |
 | Similar letters | The typeface is Atkinson Hyperlegible, which keeps I, l, 1, O and 0 apart, as in I10 and O10 | Read by hand |
