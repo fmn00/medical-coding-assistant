@@ -20,16 +20,19 @@ Fully automatic coding is the wrong answer. A wrong code means a refused claim o
 2. **Reads printed scans** as well, says how sure it is, and asks for a comparison with the paper. Handwriting is refused, not guessed.
 3. **Finds diagnoses** and links each code to the exact words and their page. No code appears without a quote.
 4. **Knows what not to code.** "Denies chest pain", "mother had colon cancer", or a suspicion on admission that the hospital later ruled out. Everything left out is listed with the reason.
-5. **Finds procedures** for a hospital stay. If the report does not say which side, or whether it was keyhole surgery, it asks. It does not guess.
-6. **Applies the official guidelines** and names the section: conditions that share one code, symptoms that belong to a diagnosis, what comes first on a claim, which code a pregnancy of 37 weeks needs.
+5. **Asks about misspelled diagnoses.** "Pnuemonia" is never coded and never skipped in silence. The coder sees what it could mean and which code follows, and picks one or none. "Hyptension" offers both hypotension and hypertension.
+6. **Finds procedures** for a hospital stay. If the report does not say which side, or whether it was keyhole surgery, it asks. It does not guess.
+7. **Applies the official guidelines** and names the section: conditions that share one code, symptoms that belong to a diagnosis, what comes first on a claim, which code a pregnancy of 37 weeks needs.
 
 **Working as a team**
 
-7. **Shares files out** so that everyone has about the same left, and shows a lead what each person finished today.
-8. **Stops codes that cannot go together** until one is removed or someone writes why they are unrelated.
-9. **Words a question for the doctor** when something is missing, without suggesting the answer.
-10. **Learns from corrections.** Wording that coders correct the same way on three files is offered as a rule. A coder proposes it, a lead approves it, and only then is it used.
-11. **Shows where coders disagree** with the suggestions, and exports finished files for billing.
+8. **Shares files out** so that everyone has about the same left, and shows a lead what each person finished today.
+9. **Stops codes that cannot go together** until one is removed or someone writes why they are unrelated.
+10. **Words a question for the doctor** when something is missing, without suggesting the answer.
+11. **Learns from corrections.** Wording that coders correct the same way on three files is offered as a rule. A coder proposes it, a lead approves it, and only then is it used.
+12. **Shows where coders disagree** with the suggestions, and exports finished files for billing.
+
+![Three misspelled words in a list of diagnoses, each with the words it could mean and their codes](docs/spelling.png)
 
 | The day at a glance | Two diagnoses that exclude each other |
 |---|---|
@@ -51,6 +54,8 @@ Good enough to save looking up, not good enough to trust alone. That is why a pe
 
 So about 84% of diagnosis codes were found, with two too many per file. The files are now ordinary tests, and it finds all of their codes. That no longer says anything about new files. They were also written by the person who wrote the program, so real files from a hospital will do worse until it has learned that hospital's way of writing.
 
+**Typing mistakes.** 1,013 single mistakes were put into the diagnoses of 21 invented notes. In 812 the code was lost, and for 93% of those the program asked and offered the right code. The rest are mostly names of medicines, which it does not check, and slips that make another real word ("heart" and "heat"). It asked nothing about the same notes when they were spelled correctly, and about one question for every four of 250 published case reports.
+
 **Published case reports.** CodiEsp is a public set of 1,000 case reports coded by people. These are the 250 test reports, which were never used to improve the program. They were read twice: when the first version was finished and again after the work on hospital stays, with nearly the same result.
 
 | 250 test reports | Of the codes suggested, right | Of the codes people gave, found | F1 |
@@ -68,7 +73,7 @@ Test data: [CodiEsp](https://temu.bsc.es/codiesp/) and [NegEx](https://github.co
 
 ## Engineering notes
 
-**No AI service, no cost per note, nothing sent away.** The program uses the book's own alphabetic index, 131,000 ways of naming a diagnosis, and rules that can be read and tested. A two-page file takes about 20 milliseconds once it is open, and a scan about 4 seconds a page. PDFs and scans are opened in the browser and never uploaded: only their text is saved. The public demo sends nothing anywhere, and a test checks that.
+**No AI service, no cost per note, nothing sent away.** The program uses the book's own alphabetic index, 131,000 ways of naming a diagnosis, and rules that can be read and tested. A two-page file takes about a fifth of a second once it is open, and a scan about 4 seconds a page. PDFs and scans are opened in the browser and never uploaded: only their text is saved. The public demo sends nothing anywhere, and a test checks that.
 
 **Every answer can be explained.** Quotes are positions in the original text, so highlights are always the real words.
 
@@ -82,7 +87,7 @@ Test data: [CodiEsp](https://temu.bsc.es/codiesp/) and [NegEx](https://github.co
 
 **It warns about itself.** Doubtful codes cannot be accepted in bulk, and leads are told to look closer when coders agree with everything.
 
-**How it is tested.** 119 tests on the reader, the PDF layout, the review rules and a real Postgres. The browser test works as a visitor, a coder and a lead, reads a crooked scan, codes a whole chart with only a keyboard, and scans 20 screens with axe.
+**How it is tested.** 141 tests on the reader, the spelling check, the PDF layout, the review rules and a real Postgres. The browser test works as a visitor, a coder and a lead, reads a crooked scan, codes a whole chart with only a keyboard, and scans 22 screens with axe.
 
 ## Limits
 
@@ -90,7 +95,7 @@ Test data: [CodiEsp](https://temu.bsc.es/codiesp/) and [NegEx](https://github.co
 - Procedures are recognised for about 60 common operations. The rest can be searched in the full official list.
 - It covers the general guidelines and the most common chapter rules, not all of them. Newborns, injuries with several causes, and cancer sequencing need a coder's full attention. Causes of accidents are not coded.
 - No certified coder has reviewed the rules or the invented files.
-- English only. Handwriting cannot be read.
+- English only. Handwriting cannot be read. The spelling check covers diagnoses, not medicines or operations.
 - It does not connect to a hospital system. Files come in as PDF or text and codes go out as CSV.
 - It is designed with HIPAA in mind but is not certified, and has had no outside security review.
 - The tests use the local stand-in for sign-in, not Supabase's hosted service.
